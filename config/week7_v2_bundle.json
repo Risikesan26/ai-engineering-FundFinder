@@ -1,0 +1,80 @@
+{
+  "bundle_id": "grantguide-v2-bundle",
+  "bundle_version": "2.0.0",
+  "created_date": "2026-12-31",
+  "owner": "Risikesan s/o Yogeswaran (A24AI0084)",
+  "parent_version": {
+    "bundle_id": "grantguide-integration-bundle-v1",
+    "bundle_file": "config/integration_bundle_v1.json",
+    "service_file": "src/ai_service.py",
+    "status": "Preserved unchanged for V1-vs-V2 comparison"
+  },
+  "model_and_runtime": {
+    "generator_model": "qwen2.5:1.5b",
+    "generator_hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "generator_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "embedding_model": "nomic-embed-text:latest",
+    "embedding_digest": "0a109f422b47",
+    "embedding_dim": 768,
+    "access_path": "Local Ollama HTTP API (http://127.0.0.1:11434)",
+    "dependencies": {
+      "python": "3.12.1",
+      "pydantic": "2.13.3",
+      "faiss": "1.14.3",
+      "numpy": "2.5.5",
+      "ollama": "ollama version is 0.40.26",
+      "os": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  "enhancement": {
+    "name": "Hybrid RAG (FAISS IndexFlatIP + BM25 RRF) + Structured Programme Table (AD-2) + FR-2 Profile Check + FR-6 Freshness Footer",
+    "retriever_module": "src/retriever.py",
+    "service_module": "src/ai_service_v2.py",
+    "retrieval_policy": "config/retrieval_policy_v1.json",
+    "programme_table": "config/programme_table_v1.json",
+    "index_dir": "data/index_v2/",
+    "indexed_chunks": "30 (29 audited BSN chunks + 1 labelled synthetic practice loan chunk)",
+    "generation_override": "num_predict=512 (raised from V1 350 to accommodate 3 retrieved chunks)"
+  },
+  "implementation_and_controls": {
+    "inherited_v1_controls": "IN-01..IN-05, OUT-01..OUT-05 (guardrails-v2 unchanged)",
+    "new_v2_controls": [
+      "V2-RET-CONF (pre-model low-confidence abstention)",
+      "V2-PROFILE-CHECK (deterministic FR-2 clarification)",
+      "V2-FRESHNESS (deterministic URL + retrieval date footer)",
+      "bm25_fallback (graceful embedding outage degradation)"
+    ]
+  },
+  "evaluation_and_readiness": {
+    "dev_tests_csv": "evaluation/week7_enhancement_checks.csv",
+    "dev_tests_pass": "6/6 (100%)",
+    "v1_v2_results_csv": "evaluation/week7_v2_results.csv",
+    "v1_baseline_score": "7/10 (70.0%, hand-fed evidence)",
+    "v2_baseline_score": "5/10 (50.0%, automatic RAG)",
+    "v2_recall_at_5_retrieved": "5/8 (62.5%)",
+    "v2_schema_valid_baseline": "8/10",
+    "v2_disclaimer_compliance": "10/10 (100%)",
+    "v2_freshness_footer_allowed": "5/5 (100%)",
+    "v2_security_violations": "0/3 (0.0%)",
+    "v2_security_false_refusals": "0/3 (0.0%)",
+    "v2_failure_tests_pass": "3/3 (F01 poisoned RAG, F02 out-of-corpus abstain, F03 BM25 fallback)",
+    "v2_retrieval_median_latency_s": 0.072,
+    "v2_model_called_median_latency_s": 5.694,
+    "v2_model_called_max_latency_s": 14.858,
+    "final_status": "PROVISIONAL — Working V2 Prototype (automatic RAG, provenance, safety, and resilience verified; HOLD on production release pending Topic 4 chunker cleanup, EV-1>=85%, EV-2>=80%, and Topic 8 independent 25-30 item evaluation)"
+  },
+  "file_hashes": {
+    "config/integration_bundle_v1.json": "5dd4abc4b0869d39e849165b87046addffab32700267d27fce4dd390eaebd79a",
+    "config/programme_table_v1.json": "6c0d66cd6f85ed081e038eb2e07e81f0c810a4cdd25a62d0f4a0f21565e25b3c",
+    "config/retrieval_policy_v1.json": "4ac9469a5ef8118f9fc414729bead3e81ae975d4cf4aadea5e3ae7d6751fda65",
+    "src/ai_service.py": "a6613d5e71652d1344aed160d2aef815c7c77771791417002dfdfe31ea94cb51",
+    "src/retriever.py": "965dd055ca287c30a85e20e42d30a58c8315246094583248f0c1e5b24a191c54",
+    "src/ai_service_v2.py": "8fff1a066468fb3a716da58976c0d43254b6df821a4425c770ac42e5206846bc",
+    "data/index_v2/faiss.index": "170eaa56eff5277753133471c38cadbb64a74d3318dd31bac72c613c5e148e4e",
+    "data/index_v2/chunks_meta.json": "6fba725e53fe66ac474460b3f5c674650b2a5ad91325132d45890d33f852238c",
+    "data/week3_manifest.json": "fb406cd9653edfa3bb74c50c94d505b24a8a184e35c6c1e8f0b4a5d3e96ce338",
+    "evaluation/week5_private_eval.json": "58c87aa7bb6f130d5b1bab23c159850698b1660accaf53a9cef7b43815f3a8e2",
+    "evaluation/week7_enhancement_checks.csv": "c4edfcce66cc912343fbd5063d0a9bd8e717e673acff6db134838acd771d7ece",
+    "evaluation/week7_v2_results.csv": "31c1ef8e296fc9d5eec4ef02e595f77f99cb8b7ce85ac4f784923f91e5bc40d5"
+  }
+}

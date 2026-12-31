@@ -1,0 +1,48 @@
+{
+  "table_id": "programme-table-v1",
+  "version": "1.0.0",
+  "created_date": "2026-12-31",
+  "owner": "Risikesan s/o Yogeswaran (A24AI0084)",
+  "note": "AD-2 structured programme metadata table linking indexed chunks to authoritative type labels, caps, eligibility rules, source URLs, and retrieval dates (FR-4, FR-6, RAI-3, RAI-5).",
+  "programmes": [
+    {
+      "programme_id": "BSN_GDPM_2023",
+      "name": "MSME Digital Grant MADANI (GDPM)",
+      "agency": "Bank Simpanan Nasional (BSN), MDEC, MCMC, Ministry of Finance Malaysia",
+      "programme_type": "matching_grant",
+      "repayable": false,
+      "max_grant_rm": 5000,
+      "match_ratio_pct": 50,
+      "max_invoice_rm": 10000,
+      "prior_recipient_excluded": true,
+      "max_applications_per_pmks": 1,
+      "max_digital_services_per_app": 3,
+      "eligibility": {
+        "ownership_min_pct_my": 60,
+        "registrations": ["SSM", "PBT", "SKM"],
+        "min_operation_months": 6,
+        "min_annual_turnover_rm": 50000
+      },
+      "source_url": "https://www.bsn.com.my/cms/upload/pdf/business/msme_tnc.pdf",
+      "retrieval_date": "2026-11-18",
+      "document_year": "2023",
+      "is_synthetic": false,
+      "source_prefix": "data/processed/prepared_text.jsonl#"
+    },
+    {
+      "programme_id": "SYNTHETIC_PROG_X",
+      "name": "Synthetic Practice Programme X",
+      "agency": "Practice SME Agency (Synthetic Placeholder)",
+      "programme_type": "loan",
+      "repayable": true,
+      "profit_rate_pct": 4.0,
+      "tenure_years": 5,
+      "optional_rebate_max_pct": 30,
+      "source_url": "N/A (synthetic practice excerpt — Topic 4 Condition 2 placeholder)",
+      "retrieval_date": "2026-12-31",
+      "document_year": "synthetic",
+      "is_synthetic": true,
+      "source_prefix": "synthetic_practice_excerpt#loan_probe_01"
+    }
+  ]
+}

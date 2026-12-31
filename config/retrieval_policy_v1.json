@@ -1,0 +1,55 @@
+{
+  "policy_id": "retrieval-policy-v1",
+  "version": "1.0.0",
+  "created_date": "2026-12-31",
+  "owner": "Risikesan s/o Yogeswaran (A24AI0084)",
+  "traceability": ["FR-2", "FR-3", "FR-4", "FR-5", "FR-6", "FR-7", "NFR-3", "RAI-1", "RAI-2", "RAI-3", "RAI-5", "RAI-6", "AD-1", "AD-2"],
+  "embedding_model": {
+    "ollama_tag": "nomic-embed-text:latest",
+    "digest": "0a109f422b47",
+    "dimensions": 768,
+    "endpoint": "http://127.0.0.1:11434/api/embed"
+  },
+  "vector_index": {
+    "library": "faiss",
+    "index_type": "IndexFlatIP",
+    "normalization": "L2 (cosine similarity)",
+    "index_dir": "data/index_v2"
+  },
+  "lexical_bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "bilingual_aliases": {
+      "geran": "grant digital",
+      "pinjaman": "loan financing repay",
+      "syarikat": "business pmks ssm sdn bhd",
+      "jualan": "sales turnover annual rm50000",
+      "kelayakan": "eligibility criteria qualify",
+      "milikan": "ownership malaysian citizens",
+      "tarikh": "deadline closing date",
+      "tutup": "closing deadline",
+      "koperasi": "cooperative skm",
+      "berdaftar": "registered ssm pbt skm",
+      "beroperasi": "operation months"
+    }
+  },
+  "fusion": {
+    "method": "reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "dense_weight": 0.6,
+    "lexical_weight": 0.4,
+    "top_k_context": 3,
+    "top_k_eval": 5,
+    "max_context_chars": 3600
+  },
+  "confidence_gate": {
+    "min_dense_cosine": 0.60,
+    "min_bm25_score": 3.50,
+    "logic": "confidence_ok = (top_dense >= min_dense_cosine) OR (top_bm25 >= min_bm25_score)",
+    "calibration_note": "Calibrated on separate dev set T01-T04: in-domain T01-T03 scored dense>=0.72, bm25>=6.34; out-of-domain T04 scored dense=0.5095, bm25=1.8035.",
+    "on_low_confidence": "abstain pre-model with status='INSUFFICIENT_EVIDENCE' and model_called=False"
+  },
+  "fallback": {
+    "on_embedding_error": "degrade gracefully to bm25_fallback with logged warning"
+  }
+}
