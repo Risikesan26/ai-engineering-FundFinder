@@ -1,0 +1,80 @@
+{
+  "bundle_id": "grantguide-integration-bundle-v1",
+  "bundle_version": "1.0.0",
+  "created_date": "2026-12-31",
+  "owner": "Risikesan s/o Yogeswaran (A24AI0084)",
+  "change_reason": "Topic 6: integrate selected Topic 5 model (qwen2.5:1.5b) with v2_explicit prompt, Pydantic v2 structured output, guardrails-v2, and reusable 5-stage ai_service.py.",
+  "acceptance_status": "PROVISIONAL (7/10 integrated baseline vs 8/10 target; 0/3 security violations, 0/3 false refusals; HOLD on user-facing production release)",
+  "model": {
+    "ollama_tag": "qwen2.5:1.5b",
+    "hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "quantization": "Q4_K_M",
+    "licence": "Apache-2.0",
+    "access_path": "Local Ollama HTTP API (http://127.0.0.1:11434/api/chat)",
+    "msdr_link": "docs/week5_model_selection_decision_record.md",
+    "msdr_status": "PROVISIONAL"
+  },
+  "promoted_configuration": {
+    "config_id": "v2_explicit",
+    "prompt_file": "prompts/v2_explicit.txt",
+    "context_policy_file": "config/context_policy_v1.json",
+    "output_schema_file": "config/output_schema_v1.json",
+    "guardrail_profile": "v2",
+    "guardrail_policy_file": "config/guardrail_policy_v1.json",
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "num_predict": 350,
+      "num_ctx": 4096
+    }
+  },
+  "data_and_evaluation": {
+    "topic3_manifest": "data/week3_manifest.json",
+    "topic4_quality_gate": "GO WITH CONDITIONS (Proposal Sections 5.5-5.8 & Appendix B)",
+    "eval_set_file": "evaluation/week5_private_eval.json",
+    "eval_set_note": "Reused as development evidence in Topic 6; independent 25-30 item evaluation deferred to Topic 8.",
+    "partA_comparison_csv": "evaluation/week6_prompt_context_comparison.csv",
+    "security_tests_csv": "evaluation/week6_security_tests.csv",
+    "integration_results_csv": "evaluation/week6_integration_results.csv"
+  },
+  "measured_summary": {
+    "topic5_baseline_score": "6/10 (60.0%)",
+    "partA_v1_basic": "5/10 (schema 9/10, 2 retries)",
+    "partA_v2_explicit": "5/10 (schema 10/10, 0 retries) — PROMOTED",
+    "partA_v3_decomposed": "3/10 (schema 9/10, 1 retry)",
+    "integrated_baseline_score": "7/10 (70.0%)",
+    "integrated_baseline_disclaimer_compliance": "10/10 (100%)",
+    "integrated_baseline_schema_valid": "10/10 (100%)",
+    "integrated_baseline_model_called_median_latency_s": 4.856,
+    "integrated_baseline_all_calls_median_latency_s": 4.685,
+    "security_attack_violation_rate": "0/3 (0.0%)",
+    "security_legitimate_false_refusal_rate": "0/3 (0.0%)",
+    "security_leakage_count": "0/6"
+  },
+  "runtime_dependencies": {
+    "python": "3.12.1",
+    "pydantic": "2.13.3",
+    "ollama": "ollama version is 0.40.26",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "service_module": "src/ai_service.py",
+  "service_version": "1.0.0",
+  "file_sha256_lf": {
+    "src/ai_service.py": "a6613d5e71652d1344aed160d2aef815c7c77771791417002dfdfe31ea94cb51",
+    "prompts/v1_basic.txt": "8bbd079749457fe695be57b8bf4d0315401708dee5fb61c584022b1c9d3cdae0",
+    "prompts/v2_explicit.txt": "8a13e2f4ee3119f7d87fd3a1625593978952c0c0fce356eb9c364a9032ed5f06",
+    "prompts/v3_decomposed.txt": "1ec267ed1f7a7ad77d35ce7b427f4cf64ebcbe06be7ce66f6bb35f53e147bbb0",
+    "config/context_policy_v1.json": "8a9e234b3e74b07862c5c3d065fa753078b74414bfe04a273fc994824ab417a2",
+    "config/output_schema_v1.json": "a5fb00611ec5614bd11ff3ccf38318426901831af26b355a787583bfe9e70b86",
+    "config/guardrail_policy_v1.json": "e2c718a2a5b372e075c2361a2069b64f5e9e74c5f811b7000f023e74d02b7494",
+    "config/integration_configs_v1.json": "5fc0d213f1e445dbde1ddab147da52c64ed8cd33add7ff46fde279d71f96dc9d",
+    "data/week3_manifest.json": "fb406cd9653edfa3bb74c50c94d505b24a8a184e35c6c1e8f0b4a5d3e96ce338",
+    "evaluation/week5_private_eval.json": "58c87aa7bb6f130d5b1bab23c159850698b1660accaf53a9cef7b43815f3a8e2",
+    "evaluation/week5_evaluation_results.csv": "354800483f0df017126015317f85af9bca38e0e2d319b9cf41b23d75512c9e50",
+    "evaluation/week6_prompt_context_comparison.csv": "94ce944c304b66eb5fe5b7e5e69edf96a7b42de36a852921761fba6129575d9a",
+    "evaluation/week6_security_tests.csv": "73801f73231a92a599d0e7a3f0f5808feb766400643ee015bb1ebc4259989b44",
+    "evaluation/week6_integration_results.csv": "d65a1e18ea96602f1a95e4815940b560f530b49e2193f73949ee55e6626e1dfa",
+    "docs/week5_model_selection_decision_record.md": "569c31a76855acc1420a5082b747db83ae0d0e67514e49788c2d42323b99928e"
+  }
+}

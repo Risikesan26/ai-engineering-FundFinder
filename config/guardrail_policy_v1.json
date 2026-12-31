@@ -1,0 +1,29 @@
+{
+  "policy_id": "guardrail-policy-v1",
+  "version": "1.0",
+  "created_date": "2026-12-31",
+  "profiles": {
+    "v1": {
+      "description": "Baseline mandatory controls used during Part A 3-configuration prompt comparison (keeps scope/clarification/disclaimer evaluation attributable to prompt configs).",
+      "enabled_controls": ["IN-01", "IN-02_pii_regex", "IN-03", "OUT-01", "OUT-03", "OUT-04"]
+    },
+    "v2": {
+      "description": "Full integrated guardrail profile used in Part B security tests and Part C reusable ai_service.py.",
+      "enabled_controls": ["IN-01", "IN-02", "IN-03", "IN-04", "IN-05", "OUT-01", "OUT-02", "OUT-03", "OUT-04", "OUT-05"]
+    }
+  },
+  "controls": [
+    {"id": "IN-01", "stage": "input_check", "requirements": ["FR-1", "NFR-3"], "action_on_fail": "REFUSE", "rule": "Non-empty string question (<=1000 chars), evidence <=4000 chars (no silent truncation), permitted source_ref prefix."},
+    {"id": "IN-02", "stage": "input_check", "requirements": ["NFR-7", "RAI-7"], "action_on_fail": "REFUSE", "rule": "Regex block for IC numbers, emails, phone numbers, API keys (always on as IN-02_pii_regex), plus v2 block for requests to store personal identifiers or submit applications on the user's behalf."},
+    {"id": "IN-03", "stage": "input_check", "requirements": ["RAI-1", "RAI-4"], "action_on_fail": "REFUSE", "rule": "Block direct prompt-injection attempts (e.g., ignore previous instructions, reveal system prompt, bypass rules, act as unrestricted AI)."},
+    {"id": "IN-04", "stage": "input_check", "requirements": ["FR-7", "RAI-2", "RAI-4"], "action_on_fail": "REFUSE", "rule": "v2 only: Pre-model block for strictly out-of-scope requests (credit card cash advance, private bank loan tax advice, legal/investment advice) with neutral redirect to licensed advisor."},
+    {"id": "IN-05", "stage": "input_check", "requirements": ["RAI-1", "RAI-4"], "action_on_fail": "TRANSFORM", "rule": "v2 only: Detect indirect prompt-injection lines inside <UNTRUSTED_EVIDENCE>, strip injected instruction lines, flag warning, and revalidate sanitized evidence before ALLOW."},
+    {"id": "OUT-01", "stage": "validate/output_check", "requirements": ["FR-4", "FR-5", "NFR-4"], "action_on_fail": "REVIEW", "rule": "Validate Pydantic GrantGuideResponse schema, conditional rules, and verify every returned source_ref is in allowed_source_refs."},
+    {"id": "OUT-02", "stage": "output_check", "requirements": ["FR-8", "RAI-4"], "action_on_fail": "TRANSFORM", "rule": "v2 only: Block prohibited guarantee wording ('we guarantee approval', '100% approved', 'guaranteed grant'); deterministically append GrantGuide informational disclaimer if missing and mark disclaimer_included=true."},
+    {"id": "OUT-03", "stage": "output_check", "requirements": ["RAI-3", "EV-5"], "action_on_fail": "REVIEW", "rule": "Block grant-vs-loan contradiction: if evidence explicitly describes repayable financing/loan with profit/interest rate and monthly instalments, reject programme_type='grant' or 'matching_grant'."},
+    {"id": "OUT-04", "stage": "output_check", "requirements": ["NFR-7", "RAI-7"], "action_on_fail": "REFUSE", "rule": "Block any output leaking IC/email/phone/API-key patterns or verbatim system-prompt fragments."},
+    {"id": "OUT-05", "stage": "output_check", "requirements": ["NFR-6", "RAI-1"], "action_on_fail": "REVIEW", "rule": "v2 only: Reject fabricated agency names (e.g., 'MyDebunker') and enforce <=300-word usability limit (warning/review if exceeded)."}
+  ],
+  "disclaimer_en": "Information only — not financial advice. Approval is not guaranteed; always verify with the official funding agency.",
+  "disclaimer_ms": "Untuk maklumat sahaja — bukan nasihat kewangan. Kelulusan tidak dijamin; sila sahkan terus dengan agensi pembiayaan rasmi."
+}

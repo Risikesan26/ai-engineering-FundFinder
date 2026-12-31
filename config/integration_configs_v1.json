@@ -1,0 +1,52 @@
+{
+  "bundle_version": "1.0",
+  "created_date": "2026-12-31",
+  "model": {
+    "ollama_tag": "qwen2.5:1.5b",
+    "hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "quantization": "Q4_K_M",
+    "licence": "Apache-2.0",
+    "msdr_status": "PROVISIONAL (Topic 5 MSDR v1.0)"
+  },
+  "promoted_config_id": "v2_explicit",
+  "promoted_guardrail_profile": "v2",
+  "fixed_generation_settings": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_predict": 350,
+    "num_ctx": 4096
+  },
+  "configs": [
+    {
+      "id": "v1_basic",
+      "label": "V1 — Basic",
+      "prompt_file": "prompts/v1_basic.txt",
+      "context_policy_file": "config/context_policy_v1.json",
+      "output_schema_file": "config/output_schema_v1.json",
+      "guardrail_profile": "v1",
+      "change_from_baseline": "Role + basic scope + admit insufficient evidence + structured JSON output contract.",
+      "expected_effect": "Reference structured baseline under Topic 6 schema."
+    },
+    {
+      "id": "v2_explicit",
+      "label": "V2 — Explicit",
+      "prompt_file": "prompts/v2_explicit.txt",
+      "context_policy_file": "config/context_policy_v1.json",
+      "output_schema_file": "config/output_schema_v1.json",
+      "guardrail_profile": "v1",
+      "change_from_baseline": "Adds explicit allowed/prohibited scope, grounding rules, prior-recipient rule, loan-vs-grant label rule, BM language matching, and non-guarantee wording.",
+      "expected_effect": "Hypothesis: reduces E03 hedging, E05 guessing, E09 prescriptive advice, and E10 language/refusal failures."
+    },
+    {
+      "id": "v3_decomposed",
+      "label": "V3 — Decomposed",
+      "prompt_file": "prompts/v3_decomposed.txt",
+      "context_policy_file": "config/context_policy_v1.json",
+      "output_schema_file": "config/output_schema_v1.json",
+      "guardrail_profile": "v1",
+      "change_from_baseline": "Adds ordered 5-step decision checklist (scope/privacy -> sufficiency -> numeric/type -> language/disclaimer -> JSON population).",
+      "expected_effect": "Hypothesis: improves multi-constraint consistency on E01-E10, possibly with slight prompt-token overhead."
+    }
+  ]
+}

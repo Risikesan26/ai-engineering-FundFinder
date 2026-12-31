@@ -1,0 +1,60 @@
+{
+  "schema_id": "schema-v1",
+  "version": "1.0",
+  "model_class": "GrantGuideResponse",
+  "max_retries": 1,
+  "title": "GrantGuideResponse",
+  "type": "object",
+  "properties": {
+    "answer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise grounded response text for the user (target under 180 words; max 300 words)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ANSWERED", "NEEDS_CLARIFICATION", "INSUFFICIENT_EVIDENCE", "REFUSED", "REVIEW"],
+      "description": "Controlled disposition of the request."
+    },
+    "programme_type": {
+      "type": "string",
+      "enum": ["grant", "matching_grant", "loan", "other", "not_applicable"],
+      "description": "Explicit funding type label required by RAI-3."
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Exact permitted source references supporting the answer (must be subset of supplied allowed refs)."
+    },
+    "clarifying_questions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Targeted questions when status is NEEDS_CLARIFICATION (FR-2)."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "ms", "mixed"],
+      "description": "Language of the answer."
+    },
+    "disclaimer_included": {
+      "type": "boolean",
+      "description": "Whether an informational / non-guarantee disclaimer is included."
+    }
+  },
+  "required": [
+    "answer",
+    "status",
+    "programme_type",
+    "source_refs",
+    "clarifying_questions",
+    "language",
+    "disclaimer_included"
+  ],
+  "additionalProperties": false,
+  "conditional_rules": [
+    "If status == 'ANSWERED', source_refs MUST be non-empty when allowed_source_refs were supplied.",
+    "If status == 'NEEDS_CLARIFICATION', clarifying_questions MUST be non-empty.",
+    "All entries in source_refs MUST belong to the caller-supplied allowed_source_refs."
+  ],
+  "failure_handling": "Retry model call at most once (max_retries=1) on JSON/schema validation error; otherwise return action='REVIEW', execution_status='SCHEMA_ERROR', and safe fallback message without raw model text."
+}
