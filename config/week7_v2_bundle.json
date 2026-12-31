@@ -64,7 +64,7 @@
     "final_status": "PROVISIONAL — Working V2 Prototype (automatic RAG, provenance, safety, and resilience verified; HOLD on production release pending Topic 4 chunker cleanup, EV-1>=85%, EV-2>=80%, and Topic 8 independent 25-30 item evaluation)"
   },
   "file_hashes": {
-    "config/integration_bundle_v1.json": "5dd4abc4b0869d39e849165b87046addffab32700267d27fce4dd390eaebd79a",
+    "config/integration_bundle_v1.json": "aec354267187b27c511bef024449d9e6955cff6cb4818fb92422f828487bb508",
     "config/programme_table_v1.json": "6c0d66cd6f85ed081e038eb2e07e81f0c810a4cdd25a62d0f4a0f21565e25b3c",
     "config/retrieval_policy_v1.json": "4ac9469a5ef8118f9fc414729bead3e81ae975d4cf4aadea5e3ae7d6751fda65",
     "src/ai_service.py": "a6613d5e71652d1344aed160d2aef815c7c77771791417002dfdfe31ea94cb51",
