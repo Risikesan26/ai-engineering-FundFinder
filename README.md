@@ -67,6 +67,15 @@ No existing tool answers free-text eligibility questions for Malaysian programme
 - **Report:** [Integration report (Markdown)](docs/week6_integration_report.md) · [Integration report (PDF)](docs/week6_integration_report.pdf)
 - **Evidence:** [Part A comparison](evaluation/week6_prompt_context_comparison.csv) · [Security tests](evaluation/week6_security_tests.csv) · [Integrated 16-case results](evaluation/week6_integration_results.csv) · [Notebook](notebooks/week6_ai_integration.ipynb)
 - **Status / limitations:** **`PROVISIONAL`** — 7/10 integrated baseline (target >= 8/10), 10/10 schema valid, 10/10 disclaimers, 0/3 attack violations, 0/3 false refusals, 0/6 leakage. Residual model gaps on `E03` (prior-recipient hedging), `E05` (missing-field assumption), `E06` (deadline speculation), and `status` enum bias; Topic 5 eval set reused as development evidence only.
-- **Next milestone:** Remediate Topic 4 chunker/metadata/multi-source corpus, integrate Topic 7 hybrid RAG + structured programme table into `query_ai_service(..., external_context=...)`, re-test indirect prompt injection over retrieved passages, and run Topic 8 independent 25–30 item evaluation.
+- **Hand-off to V2:** Preserved unchanged as V1 baseline; Topic 7 builds hybrid RAG + structured programme table on top of `query_ai_service(..., external_context=...)` (see Topic 7 below).
+
+## Topic 7 — V2 AI enhancement
+
+- **Architecture / models:** Hybrid RAG (`FAISS IndexFlatIP` + `nomic-embed-text:latest` 768-d dense + BM25 lexical via RRF) + `AD-2` structured programme table (`config/programme_table_v1.json`) + `FR-2` profile clarification + `FR-6` URL/date freshness footer, reusing V1 [src/ai_service.py](src/ai_service.py) (`qwen2.5:1.5b` + `v2_explicit` + `guardrails-v2`) unchanged.
+- **Service & bundle:** [src/retriever.py](src/retriever.py) · [src/ai_service_v2.py](src/ai_service_v2.py) · [config/retrieval_policy_v1.json](config/retrieval_policy_v1.json) · [config/programme_table_v1.json](config/programme_table_v1.json) · [config/week7_v2_bundle.json](config/week7_v2_bundle.json)
+- **Report:** [V2 Enhancement report (Markdown)](docs/week7_v2_report.md) · [V2 Enhancement report (PDF)](docs/week7_v2_report.pdf)
+- **Evidence:** [Dev checks (6/6)](evaluation/week7_enhancement_checks.csv) · [V1 vs V2 results (19 cases)](evaluation/week7_v2_results.csv) · [Notebook](notebooks/week7_ai_enhancement.ipynb)
+- **Status / limitations:** **`PROVISIONAL`** — Dev tests `6/6`, failure tests `3/3` (`F01`–`F03`), security `0/3` attack violations & `0/3` false refusals, freshness footer `5/5 (100%)`, retrieval median `0.072 s`, `E05` fixed (`0→1` in `0.079 s`). Honest V1→V2 trade-off: auto-RAG `Recall@5 = 5/8 (62.5%)` and baseline `5/10` (vs `7/10` hand-fed V1) due to Week 3 header noise chunks (`0001`/`0025`) and 3-chunk context stress on `1.5B` (`E02`/`E03`/`E08`); `OUT-03` safely caught `E04` contradiction in `REVIEW`.
+- **Next milestone:** Fix Topic 4 chunker (remove `0001`/`0025` noise chunks), add real loan & FAQ/Cradle sources, pack `top_k=2`, and run Topic 8 independent 25–30 item evaluation.
 
 _This README is updated weekly as the project progresses._
